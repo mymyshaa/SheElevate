@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Optimizer — SheElevate</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Resume Optimizer</h1>
+      <p>Paste your resume and the job description. Pick a quick prompt below, or type
+         your own instruction — then let your AI coach tailor everything for the role.</p>
+    </div>
+
+    <div class="chips" id="chips">
+      <button class="chip">Make my resume ATS-friendly for this job</button>
+      <button class="chip">Rewrite my bullet points with stronger action verbs</button>
+      <button class="chip">Quantify my achievements with impact metrics</button>
+      <button class="chip">Tailor my summary section to this role</button>
+      <button class="chip">Address my career gap positively</button>
+      <button class="chip">Adapt my resume for a career switch into tech</button>
+    </div>
+
+    <label for="instruction">Your instruction</label>
+    <input type="text" class="instruction" id="instruction"
+           placeholder="Click a suggestion above or type what you want…" />
+
+    <div class="tool-grid">
+      <div>
+        <label for="resumeInput">Your resume</label>
+        <textarea id="resumeInput" placeholder="Paste your current resume here…"></textarea>
+      </div>
+      <div>
+        <label for="jobInput">Job description</label>
+        <textarea id="jobInput" placeholder="Paste the job description here…"></textarea>
+      </div>
+    </div>
+
+    <button class="btn" id="goBtn" onclick="optimizeResume()">✨ Optimize my resume</button>
+
+    <div class="spinner" id="spinner">Your coach is polishing your resume…</div>
+    <div class="notice error" id="errorBox" style="display:none"></div>
+
+    <div class="output" id="output">
+      <div class="output-actions">
+        <button id="copyBtn" onclick="copyOutput()">Copy</button>
+        <button onclick="downloadOutput('optimized-resume.txt')">Download .txt</button>
+      </div>
+      <div id="outputText"></div>
+    </div>
+  </main>
+
+  <footer>Tip: always review AI output and keep it truthful to your real experience.</footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/resume.js"></script>
+  <script>renderChrome("resume");</script>
+</body>
+</html>

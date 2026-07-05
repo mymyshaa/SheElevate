@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cover Letter Optimizer — SheElevate</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Cover Letter Optimizer</h1>
+      <p>Paste a draft cover letter (or your resume, if you don't have a draft yet)
+         and the job description. Your coach will craft a letter that sounds like you —
+         confident and specific.</p>
+    </div>
+
+    <div class="chips" id="chips">
+      <button class="chip">Polish my draft to match this job</button>
+      <button class="chip">Write a cover letter from scratch using my resume</button>
+      <button class="chip">Make the tone more confident, not boastful</button>
+      <button class="chip">Shorten it to under 300 words</button>
+      <button class="chip">Explain my career change convincingly</button>
+      <button class="chip">Highlight leadership and collaboration</button>
+    </div>
+
+    <label for="instruction">Your instruction</label>
+    <input type="text" class="instruction" id="instruction"
+           placeholder="Click a suggestion above or type what you want…" />
+
+    <div class="tool-grid">
+      <div>
+        <label for="letterInput">Your cover letter draft (or resume)</label>
+        <textarea id="letterInput" placeholder="Paste your draft cover letter — or your resume if you want one written from scratch…"></textarea>
+      </div>
+      <div>
+        <label for="jobInput">Job description</label>
+        <textarea id="jobInput" placeholder="Paste the job description here…"></textarea>
+      </div>
+    </div>
+
+    <button class="btn" id="goBtn" onclick="optimizeLetter()">✨ Optimize my cover letter</button>
+
+    <div class="spinner" id="spinner">Your coach is writing…</div>
+    <div class="notice error" id="errorBox" style="display:none"></div>
+
+    <div class="output" id="output">
+      <div class="output-actions">
+        <button id="copyBtn" onclick="copyOutput()">Copy</button>
+        <button onclick="downloadOutput('cover-letter.txt')">Download .txt</button>
+      </div>
+      <div id="outputText"></div>
+    </div>
+  </main>
+
+  <footer>Tip: personalize the first line with something real about the company.</footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/cover-letter.js"></script>
+  <script>renderChrome("cover");</script>
+</body>
+</html>

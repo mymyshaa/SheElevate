@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scholarships &amp; Conferences — SheElevate</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Scholarships &amp; Conferences</h1>
+      <p>Hand-picked opportunities for women in tech. Always check each official site
+         for current deadlines — they change every year.</p>
+    </div>
+
+    <h2 class="section-title">🎓 Scholarships &amp; Fellowships</h2>
+    <p class="section-sub">Financial support for study, research, and career transitions.</p>
+    <div class="grid">
+      <a class="card" href="https://swe.org/scholarships/" target="_blank" rel="noopener">
+        <span class="tag">Scholarship</span>
+        <h3>SWE Scholarships</h3>
+        <p>Society of Women Engineers awards millions each year to women in engineering and computer science, from first-years to grad students.</p>
+      </a>
+      <a class="card" href="https://www.adobe.com/careers/university/women-in-technology-scholarship.html" target="_blank" rel="noopener">
+        <span class="tag">Scholarship</span>
+        <h3>Adobe Women-in-Technology Scholarship</h3>
+        <p>Funding plus a mentorship and internship interview opportunity at Adobe for undergraduate women in tech fields.</p>
+      </a>
+      <a class="card" href="https://www.palantir.com/careers/students/scholarship/wit-north-america/" target="_blank" rel="noopener">
+        <span class="tag">Scholarship</span>
+        <h3>Palantir Women in Technology</h3>
+        <p>Scholarship for women studying computer science and STEM in North America, with mentorship from Palantir engineers.</p>
+      </a>
+      <a class="card" href="https://www.zonta.org/Web/Programs/Education/Amelia_Earhart_Fellowship" target="_blank" rel="noopener">
+        <span class="tag">Fellowship</span>
+        <h3>Zonta Amelia Earhart Fellowship</h3>
+        <p>$10,000 fellowships for women pursuing PhDs in aerospace engineering and space sciences.</p>
+      </a>
+      <a class="card" href="https://ghc.anitab.org/scholarships/" target="_blank" rel="noopener">
+        <span class="tag">Scholarship</span>
+        <h3>GHC Scholars (AnitaB.org)</h3>
+        <p>Scholarships covering registration and travel to attend the Grace Hopper Celebration.</p>
+      </a>
+      <a class="card" href="https://rewritingthecode.org/" target="_blank" rel="noopener">
+        <span class="tag">Community + Fellowship</span>
+        <h3>Rewriting the Code</h3>
+        <p>Free global community for women in tech with fellowships, mentorship, and direct company connections.</p>
+      </a>
+    </div>
+
+    <h2 class="section-title">🎤 Conferences &amp; Communities</h2>
+    <p class="section-sub">Places to learn, network, and get hired.</p>
+    <div class="grid">
+      <a class="card" href="https://ghc.anitab.org/" target="_blank" rel="noopener">
+        <span class="tag">Conference</span>
+        <h3>Grace Hopper Celebration</h3>
+        <p>The world's largest gathering of women and non-binary technologists, with a massive career fair.</p>
+      </a>
+      <a class="card" href="https://www.womentech.net/women-tech-conference" target="_blank" rel="noopener">
+        <span class="tag">Conference</span>
+        <h3>WomenTech Global Conference</h3>
+        <p>Huge virtual conference connecting women in tech across 170+ countries — many free tickets available.</p>
+      </a>
+      <a class="card" href="https://tapiaconference.cmd-it.org/" target="_blank" rel="noopener">
+        <span class="tag">Conference</span>
+        <h3>CMD-IT/ACM Tapia Conference</h3>
+        <p>Celebrates diversity in computing with talks, workshops, and a supportive recruiting environment.</p>
+      </a>
+      <a class="card" href="https://www.wicys.org/" target="_blank" rel="noopener">
+        <span class="tag">Conference</span>
+        <h3>WiCyS — Women in CyberSecurity</h3>
+        <p>Annual conference plus year-round scholarships and job board for women in security.</p>
+      </a>
+      <a class="card" href="https://girlswhocode.com/" target="_blank" rel="noopener">
+        <span class="tag">Community</span>
+        <h3>Girls Who Code</h3>
+        <p>Free programs, summer immersion, and a strong alumni hiring network.</p>
+      </a>
+      <a class="card" href="https://www.hertechtrail.org/" target="_blank" rel="noopener">
+        <span class="tag">Community</span>
+        <h3>More communities</h3>
+        <p>Also explore: Latinas in Tech, Black Girls CODE, Women Who Do Data, PyLadies, and your local Women in Tech meetups.</p>
+      </a>
+    </div>
+
+    <h2 class="section-title">✨ Ask your AI coach</h2>
+    <p class="section-sub">Describe your situation and get personalized suggestions on what to apply for and how.</p>
+
+    <div class="chips" id="chips">
+      <button class="chip">Which scholarships fit a CS undergraduate?</button>
+      <button class="chip">I'm switching careers into tech — where do I start?</button>
+      <button class="chip">Best conferences for networking into a first tech job</button>
+      <button class="chip">How do I write a strong scholarship application?</button>
+    </div>
+
+    <label for="askInput">Your question</label>
+    <input type="text" class="instruction" id="askInput"
+           placeholder="e.g., I'm a data science master's student in New York — what should I apply for?" />
+    <button class="btn" id="goBtn" onclick="askCoach()">Ask my coach</button>
+
+    <div class="spinner" id="spinner">Finding the best fits for you…</div>
+    <div class="notice error" id="errorBox" style="display:none"></div>
+    <div class="notice">Note: the AI can suggest programs and strategy, but always verify
+      deadlines and eligibility on official websites — AI knowledge can be out of date.</div>
+
+    <div class="output" id="output">
+      <div class="output-actions">
+        <button id="copyBtn" onclick="copyOutput()">Copy</button>
+        <button onclick="downloadOutput('opportunities.txt')">Download .txt</button>
+      </div>
+      <div id="outputText"></div>
+    </div>
+  </main>
+
+  <footer>Deadlines move — bookmark the official pages you care about.</footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/opportunities.js"></script>
+  <script>renderChrome("opps");</script>
+</body>
+</html>

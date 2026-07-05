@@ -1,0 +1,6 @@
+# Private developer config — contains the Gemini API key. Never commit this.
+js/config.js
+
+# OS junk
+.DS_Store
+Thumbs.db
